@@ -1,0 +1,107 @@
+name: Deploy LeonBlog
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-leonblog
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build static export
+        run: |
+          npm run build
+          test -f out/index.html
+          test -f out/404.html
+
+      - name: Deploy atomically to production server
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+
+          PORT="${DEPLOY_PORT:-22}"
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$HOME/.ssh/deploy_key"
+          chmod 600 "$HOME/.ssh/deploy_key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 644 "$HOME/.ssh/known_hosts"
+
+          SHORT_SHA="${GITHUB_SHA:0:7}"
+          RELEASE_ID="$(date -u +%Y%m%dT%H%M%SZ)-${SHORT_SHA}"
+          REMOTE_BASE="/srv/leonblog/site"
+          REMOTE_RELEASE="${REMOTE_BASE}/releases/${RELEASE_ID}"
+          SSH_OPTS="-i $HOME/.ssh/deploy_key -p ${PORT} -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+
+          # 1. Create release directory and upload static build
+          ssh $SSH_OPTS "${DEPLOY_USER}@${DEPLOY_HOST}" "mkdir -p '${REMOTE_RELEASE}'"
+          rsync -rlz --delete -e "ssh $SSH_OPTS" out/ "${DEPLOY_USER}@${DEPLOY_HOST}:${REMOTE_RELEASE}/"
+
+          # 2. Enforce world-readability for container nginx worker, switch symlink atomically, keep last 5 releases
+          ssh $SSH_OPTS "${DEPLOY_USER}@${DEPLOY_HOST}" "bash -s" -- "${REMOTE_BASE}" "${RELEASE_ID}" <<'REMOTE_EOF'
+          set -euo pipefail
+          BASE="$1"
+          REL="$2"
+          TARGET="${BASE}/releases/${REL}"
+
+          test -f "${TARGET}/index.html"
+          test -f "${TARGET}/404.html"
+          chmod -R u=rwX,go=rX "${TARGET}"
+
+          ln -sfn "releases/${REL}" "${BASE}/current.tmp"
+          mv -Tf "${BASE}/current.tmp" "${BASE}/current"
+
+          # Keep the 5 most recent releases (never prune the active target)
+          ACTIVE_NAME="$(basename "$(readlink "${BASE}/current")")"
+          cd "${BASE}/releases"
+          ls -1dt */ 2>/dev/null | sed 's:/$::' | tail -n +6 | while read -r old; do
+            [ "$old" = "$ACTIVE_NAME" ] && continue
+            rm -rf -- "$old"
+          done
+
+          echo "Activated release: ${REL}"
+          ls -la "${BASE}/current"
+          REMOTE_EOF
+
+      - name: Verify live site
+        env:
+          DEPLOY_VERIFY_URL: ${{ secrets.DEPLOY_VERIFY_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DEPLOY_VERIFY_URL}" ]; then
+            echo "DEPLOY_VERIFY_URL secret is empty; skipping HTTP smoke check."
+            exit 0
+          fi
+          for url in ${DEPLOY_VERIFY_URL//,/ }; do
+            echo "Checking ${url} ..."
+            curl -fsSI --retry 3 --retry-delay 2 --max-time 10 "${url}" | head -n 12
+          done

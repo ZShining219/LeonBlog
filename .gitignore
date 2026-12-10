@@ -1,0 +1,19 @@
+# Dependencies and Next.js build outputs
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Local environment & OS files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.log
+
+# Local-only handoff / VM runtime / legacy v2 notes (kept locally, excluded from public repo)
+HANDOFF.md
+docs/vm-runtime.md
+docs/stage-01.md
+docs/prototype.html
