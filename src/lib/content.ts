@@ -1,4 +1,10 @@
-export type ProjectZone = "spring-pocket" | "cvm" | "research-os" | "eos-studio";
+export type ProjectZone =
+  | "spring-pocket"
+  | "cvm"
+  | "research-os"
+  | "eos-studio"
+  | "focus-deck"
+  | "trace-qr";
 
 export type Work = {
   slug: ProjectZone;
@@ -69,8 +75,23 @@ export const site = {
       project: "EOS 视频工作台",
       slug: "eos-studio" as ProjectZone,
     },
+    {
+      code: "05",
+      title: "原生桌面与个人 AI 看板",
+      focus: "0 Token 归类 · 内存硬护栏 · 风格记忆",
+      project: "FocusDeck",
+      slug: "focus-deck" as ProjectZone,
+    },
+    {
+      code: "06",
+      title: "企业级全栈与防伪交付",
+      focus: "稳定短码 · 权限审计 · 一键迁移运维",
+      project: "皮革溯源码系统",
+      slug: "trace-qr" as ProjectZone,
+    },
   ],
   now: [
+    { title: "FocusDeck", detail: "打磨原生 macOS 悬浮看板、简历活档案与风格进化记忆" },
     { title: "EOS AI 视频工作台", detail: "打磨编导 Agent 分层与统一工具调度" },
     { title: "Research OS", detail: "完善多台服务器联动的科研总控与收据闭环" },
     { title: "春日口袋", detail: "持续优化小程序记账手感与离线识别准确度" },
@@ -157,6 +178,46 @@ export const works: Work[] = [
       { label: "编导架构", value: "5 个专职编导 + 规则门禁与记忆蒸馏" },
       { label: "工具调度", value: "39 个剪辑工具 + 20 项媒体能力统一调度" },
       { label: "完整交付", value: "网页端 + 小程序 + 团队计费与素材管理" },
+    ],
+    demo: false,
+  },
+  {
+    slug: "focus-deck",
+    code: "05",
+    name: "FocusDeck",
+    eyebrow: "macOS 原生桌面 · 个人 AI 悬浮看板",
+    subtitle: "零 Token 日常运行、内存压在 35 MB 以内的原生灵动岛看板，把项目归类、周报、简历维护与组会 PPT 收进桌面一角。",
+    category: "原生桌面工具",
+    year: "2026",
+    status: "运行中",
+    tags: ["SwiftUI + AppKit", "0 Token 归类", "内存护栏", "四合一工作台"],
+    featured: true,
+    problem: "同时推进多个科研与工程项目时，不同 AI 工具的会话目录杂乱难追踪，每周写周报、改简历和攒组会材料反复翻记录，Electron 桌面工具又吃内存。",
+    solution: "用原生 SwiftUI 灵动岛悬浮球加零依赖 Python 无状态 CLI，以 Obsidian 为唯一项目主目录只读归类活动信号，再按需拉起周报、简历与 PPT 引擎并沉淀风格记忆。",
+    highlights: [
+      { label: "资源硬约束", value: "日常 0 Token · 前端 18–35 MB · 后端 0 MB 常驻" },
+      { label: "四合一引擎", value: "项目看板 / 自动周报 / 简历维护 / 组会 PPT" },
+      { label: "工程规模", value: "2.1 万行原生 Swift + 标准库 Python · 19 组单测" },
+    ],
+    demo: false,
+  },
+  {
+    slug: "trace-qr",
+    code: "06",
+    name: "皮革溯源码系统",
+    eyebrow: "全栈 Web · 客户防伪扫码与运营后台",
+    subtitle: "面向实体商品的一物一码溯源系统，支持修改资料与密码而不必重印二维码，兼顾移动端体验与后台审计。",
+    category: "全栈交付",
+    year: "2026",
+    status: "已上线",
+    tags: ["Flask + SQLite", "稳定短码防重印", "移动端三栏", "审计与迁移"],
+    featured: true,
+    problem: "传统商品防伪页一旦要更新商品参数、换访问口令或补图，已印刷出去的二维码往往跟着失效；后台也常缺富文本防注入与操作审计。",
+    solution: "把印刷短码与商品内容解耦，编辑资料、多图或密码哈希后原码永久有效；扫码页按单/多图自适应并做富文本白名单清洗，另配全量审计日志与一键打包迁移。",
+    highlights: [
+      { label: "码与数据解耦", value: "1–5 图 + 10 组自定义字段，修改后原码永久有效" },
+      { label: "安全与审计", value: "密码单向哈希不回显 + bleach 防 XSS + 全量日志" },
+      { label: "交付与验证", value: "30 项后端集成测试 + 独立免数据双样例演示" },
     ],
     demo: false,
   },

@@ -1,9 +1,11 @@
 import type { ProjectZone } from "@/lib/content";
-import { cvmData, eosData, researchOsData, springPocketData } from "@/lib/projects";
+import { cvmData, eosData, focusDeckData, researchOsData, springPocketData, traceQrData } from "@/lib/projects";
 import { CvmDiagram } from "./cvm-diagram";
 import { EosDirectorStage } from "./eos-director-stage";
+import { FocusDeckStage } from "./focus-deck-stage";
 import { ResearchOsDiagram } from "./research-os-diagram";
 import { SpringPocketStage } from "./spring-pocket-stage";
+import { TraceQrStage } from "./trace-qr-stage";
 
 /**
  * 作品详情页深度视觉拆解：
@@ -139,6 +141,106 @@ export function ProjectDetail({ slug }: { slug: ProjectZone }) {
           </div>
           <div className="module-grid">
             {researchOsData.modules.map((m) => (
+              <div key={m.id} className="module-card" data-reveal>
+                <div className="module-card-top">
+                  <span className="mono">{m.layer}</span>
+                  <span className="mono module-tech">{m.tech}</span>
+                </div>
+                <h3>{m.name}</h3>
+                <p className="module-role">{m.role}</p>
+                <p className="module-solves">
+                  <span className="mono">解决</span>
+                  {m.solves}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  if (slug === "focus-deck") {
+    return (
+      <div className="detail-stack">
+        <section className="detail-block" aria-labelledby="fd-stage-h">
+          <div className="detail-block-head">
+            <h2 id="fd-stage-h">灵动岛悬浮舱与四合一工作台</h2>
+          </div>
+          <FocusDeckStage />
+        </section>
+
+        <section className="detail-block" aria-labelledby="fd-flow-h">
+          <div className="detail-block-head">
+            <h2 id="fd-flow-h">从桌面驻留到风格记忆进化的闭环</h2>
+          </div>
+          <ol className="flow-strip">
+            {focusDeckData.pipeline.map((item) => (
+              <li key={item.step} className="flow-node" data-reveal>
+                <span className="mono flow-step">{item.step}</span>
+                <strong>{item.title}</strong>
+                <p>{item.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="detail-block" aria-labelledby="fd-mod-h">
+          <div className="detail-block-head">
+            <h2 id="fd-mod-h">核心模块与资源护栏</h2>
+          </div>
+          <div className="module-grid">
+            {focusDeckData.modules.map((m) => (
+              <div key={m.id} className="module-card" data-reveal>
+                <div className="module-card-top">
+                  <span className="mono">{m.layer}</span>
+                  <span className="mono module-tech">{m.tech}</span>
+                </div>
+                <h3>{m.name}</h3>
+                <p className="module-role">{m.role}</p>
+                <p className="module-solves">
+                  <span className="mono">解决</span>
+                  {m.solves}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  if (slug === "trace-qr") {
+    return (
+      <div className="detail-stack">
+        <section className="detail-block" aria-labelledby="tq-stage-h">
+          <div className="detail-block-head">
+            <h2 id="tq-stage-h">客户扫码验真与三栏交互沙盒</h2>
+          </div>
+          <TraceQrStage />
+        </section>
+
+        <section className="detail-block" aria-labelledby="tq-flow-h">
+          <div className="detail-block-head">
+            <h2 id="tq-flow-h">一物一码从建档到审计迁移的全流程</h2>
+          </div>
+          <ol className="flow-strip">
+            {traceQrData.pipeline.map((item) => (
+              <li key={item.step} className="flow-node" data-reveal>
+                <span className="mono flow-step">{item.step}</span>
+                <strong>{item.title}</strong>
+                <p>{item.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="detail-block" aria-labelledby="tq-mod-h">
+          <div className="detail-block-head">
+            <h2 id="tq-mod-h">核心架构与安全交付</h2>
+          </div>
+          <div className="module-grid">
+            {traceQrData.modules.map((m) => (
               <div key={m.id} className="module-card" data-reveal>
                 <div className="module-card-top">
                   <span className="mono">{m.layer}</span>

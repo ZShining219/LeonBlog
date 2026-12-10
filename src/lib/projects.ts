@@ -425,3 +425,170 @@ export const eosData = {
     { label: "团队与后台", value: "个人/团队双账本切换、版本化提示词编辑、工具上下架与全流程审计" },
   ],
 };
+
+/* ==========================================================================
+   05 · FocusDeck（macOS 原生灵动岛悬浮看板与个人 AI 工作台）
+   ========================================================================== */
+export type FocusDeckTabId = "board" | "report" | "resume" | "ppt";
+
+export const focusDeckData = {
+  memoryBudget: [
+    { label: "前端稳态 RSS", value: "18–35 MB", limit: "软上限 45 MB 自动清理 · 硬上限 ≤ 60 MB" },
+    { label: "后端 CLI 常驻", value: "0 MB", limit: "无状态子进程按需拉起 · 单次峰值 ≤ 35 MB" },
+    { label: "日常看板消耗", value: "0 Token", limit: "确定性规则归类 · 零后台模型 API 调用" },
+  ],
+  engines: [
+    {
+      id: "board" as FocusDeckTabId,
+      label: "项目与 Idea 看板",
+      badge: "0 Token",
+      trigger: "本地文件监听 + 只读 SQLite 快照",
+      headline: "以 Obsidian 为唯一主目录，消灭目录杂名混淆",
+      detail:
+        "把人工维护的 Markdown 项目清单作为权威事实源，把多工具会话数据库和 AI 日记降级为只读信号源；通过路径权重、标题/结论关键词与噪声目录黑名单做纯确定性归类，并计算静置提醒与未归类高价值会话。",
+      safeguard: "fcntl.flock 文件锁 + 同目录临时文件 fsync + os.replace 原子写回，保留手写笔记零丢失。",
+      items: [
+        { title: "半离线双轨论文", meta: "推进中 · 提醒周期 3 天", status: "active" },
+        { title: "个人 AI 工作流", meta: "推进中 · 13 条近期会话已归类", status: "active" },
+        { title: "春日口袋记账", meta: "推进中 · 3 条会话同步", status: "active" },
+        { title: "Idea 备忘收件箱", meta: "一键升格为持续项目", status: "idea" },
+      ],
+    },
+    {
+      id: "report" as FocusDeckTabId,
+      label: "自动周报与记忆",
+      badge: "周日 18:00",
+      trigger: "LaunchAgent 定时触发 + 独立富文本审阅窗",
+      headline: "支持贴图附件审阅，且从改稿对话中自主提炼风格记忆",
+      detail:
+        "自动汇集本周项目进展与图片素材生成可读周报，支持在独立窗口直接粘贴剪贴板图片、拖拽附件并下达修订意见；每次真实改稿都会沉淀为长期写作风格偏好，越改越贴近本人语气。",
+      safeguard: "修订失败或超时自动恢复修改指令与待处理附件；生成引擎可经 ClaudeVM 隔离通道 fail-closed 执行。",
+      items: [
+        { title: "定时排程", meta: "每周日 18:00 自动拉起草稿", status: "active" },
+        { title: "富文本审阅窗", meta: "支持剪贴板贴图、拖拽附件与一键改稿", status: "active" },
+        { title: "失败无损回滚", meta: "超时或中断自动保留指令与待传附件", status: "active" },
+        { title: "风格进化记忆", meta: "从真实改稿对话提炼长期偏好", status: "idea" },
+      ],
+    },
+    {
+      id: "resume" as FocusDeckTabId,
+      label: "简历持续维护",
+      badge: "每日 19:00",
+      trigger: "定时清扫项目活档案 + JD 池匹配",
+      headline: "让代码进展自动流向项目活档案与多方向正式简历",
+      detail:
+        "每日巡检本机与远端部署项目的最新进展，维护项目活档案、管理 JD 池并输出 Top 3 岗位推荐与多视角会诊；可在看板内切换维护 Agent，按单页密度同步维护多个求职方向版本。",
+      safeguard: "按研究与工程边界隔离敏感主机路径，所有结论绑定源码或测试证据，不凭空编造指标。",
+      items: [
+        { title: "项目活档案清扫", meta: "自动映射本机仓库与远端部署进度", status: "active" },
+        { title: "JD 池与 Top 3 决策", meta: "多视角评估岗位契合度与缺口", status: "active" },
+        { title: "多方向正式版", meta: "AI 应用 / 全栈 / Agent 平台并行维护", status: "active" },
+        { title: "自主进化记忆", meta: "记住用户对具体简历的历次纠偏", status: "idea" },
+      ],
+    },
+    {
+      id: "ppt" as FocusDeckTabId,
+      label: "组会 PPT 中心",
+      badge: "科研协同",
+      trigger: "素材归档 + 证据核验 + 表达记忆",
+      headline: "把分散的实验图表、指标收据整理成可直接上台的周会稿",
+      detail:
+        "集中收纳本周组会图片、表格与阶段素材，自动区分科研与非科研项目避免串台；结合历史模板与表达记忆产出结构化汇报草稿，减少每周临时拼 PPT 的重复体力活。",
+      safeguard: "严格执行科研项目过滤规则与证据校验，每页结论均可追溯回原始实验记录。",
+      items: [
+        { title: "本周素材收件箱", meta: "支持图片、PDF、Markdown 与 PPTX 归档", status: "active" },
+        { title: "科研边界过滤", meta: "自动屏蔽非科研业务目录防串台", status: "active" },
+        { title: "证据核验层", meta: "汇报口径对齐实验账本与原始图表", status: "active" },
+        { title: "多 Agent 切换", meta: "按需切换写作引擎并留存历史周次", status: "idea" },
+      ],
+    },
+  ],
+  pipeline: [
+    { step: "01 驻留", title: "52×52 灵动岛圆球", detail: "无边框 NSPanel 自由拖拽与记忆坐标，不占 Dock 栏" },
+    { step: "02 展开", title: "按象限弹簧展开", detail: "点击圆球平滑展开四合一看板，Esc 折叠并立即回收视图树" },
+    { step: "03 归类", title: "0 Token 确定性聚合", detail: "无状态 Python 标准库 CLI 只读聚合 SQLite 与 Obsidian" },
+    { step: "04 生成", title: "按需拉起 AI 引擎", detail: "周报、简历、PPT 仅在定时或确认时触发，可走 ClaudeVM 隔离桥" },
+    { step: "05 进化", title: "风格记忆沉淀", detail: "从真实审阅改稿中提炼长期偏好，持续贴合个人表达" },
+  ] as FlowStep[],
+  modules: [
+    { id: "fd1", layer: "原生交互", name: "灵动岛悬浮舱与 MemoryGuard", role: "纯 SwiftUI + AppKit 无边框悬浮面板，每 30 秒采样 mach_task_basic_info 真实常驻内存", solves: "告别动辄数百 MB 的 Electron 工具，折叠即销毁展开视图树把内存稳压在 18–35 MB", tech: "SwiftUI · AppKit · Mach API" },
+    { id: "fd2", layer: "零依赖后端", name: "无状态 Python 标准库 CLI", role: "单飞行子进程队列（5 秒超时、512 KB 输出上限），只读连接 SQLite 并原子写回 Markdown", solves: "后端空闲 0 MB 常驻，绝不破坏用户 Obsidian 文件或锁死上游数据库", tech: "Python stdlib · flock · SQLite RO" },
+    { id: "fd3", layer: "数据对齐", name: "以人为准的加权归类引擎", role: "以 Obsidian 清单为唯一事实源，过滤临时目录与随机哈希路径，按路径与关键词精准匹配", solves: "解决多 AI 会话按工作目录乱命名导致项目混淆、难以追踪静置天数的问题", tech: "Obsidian SSOT · Deterministic Match" },
+    { id: "fd4", layer: "自主进化", name: "周报 / 简历 / PPT 三大生成中心", role: "定时排程 + 独立富文本审阅窗 + 失败指令/附件自动恢复 + 长期风格记忆提炼", solves: "把反复翻聊天记录写周报、改简历、拼组会稿的周常工作沉淀为可持续进化流水线", tech: "LaunchAgent · Style Memory · CVM Bridge" },
+  ] as ModuleItem[],
+};
+
+/* ==========================================================================
+   06 · 皮革溯源码系统（客户防伪扫码、后台运营与审计迁移）
+   ========================================================================== */
+export type TraceScenarioId = "first" | "repeat" | "locked";
+export type TraceSectionId = "trace" | "company" | "care";
+
+export const traceQrData = {
+  scenarios: [
+    {
+      id: "first" as TraceScenarioId,
+      label: "首次验真",
+      badge: "码 000000",
+      code: "000000",
+      verifyCount: 1,
+      firstSeen: "2026-12-10 14:20（北京时间）",
+      statusText: "首次防伪查验通过",
+      requiresPassword: false,
+      summary: "新出厂商品首次扫码记录北京时间并计为第 1 次，刷新详情页或切换说明栏不会误增查验次数。",
+    },
+    {
+      id: "repeat" as TraceScenarioId,
+      label: "复查计数",
+      badge: "码 835834",
+      code: "835834",
+      verifyCount: 30,
+      firstSeen: "2026-09-18 10:05（北京时间）",
+      statusText: "累计第 30 次查验 · 保留首查时间",
+      requiresPassword: false,
+      summary: "多次扫码清晰展示累计查验次数与首次验真时间，帮助客户快速判断商品流转与真伪状态。",
+    },
+    {
+      id: "locked" as TraceScenarioId,
+      label: "密码门禁",
+      badge: "专属私密码",
+      code: "TR-9A4F",
+      verifyCount: 4,
+      firstSeen: "2026-11-02 16:40（北京时间）",
+      statusText: "口令哈希校验通过",
+      requiresPassword: true,
+      summary: "支持为高价值定制客户单独设置访问口令；数据库只存单向哈希、后台绝不回显原文，修改密码后原二维码依旧可用。",
+    },
+  ],
+  sampleRecord: {
+    productName: "头层植鞣牛皮定制件（参考示意）",
+    model: "LT-2026-B04",
+    producedAt: "2026-11-12",
+    fields: [
+      { key: "批次编号", value: "BATCH-202611-A" },
+      { key: "皮料工艺", value: "头层植鞣 · 植物单宁慢鞣" },
+      { key: "质检状态", value: "色牢度 / 撕裂强度复核通过" },
+      { key: "保修权益", value: "官方养护登记与原厂五金维护" },
+    ],
+    photos: [
+      { id: "p1", title: "正面全貌", tag: "图 1 / 3", tone: "#b87a4b", note: "object-fit: contain 完整展示，避免手机端裁切边角" },
+      { id: "p2", title: "皮面纹理细节", tag: "图 2 / 3", tone: "#8f4b23", note: "多图支持自动轮播、上一张/下一张与暂停切换" },
+      { id: "p3", title: "质检与批次标签", tag: "图 3 / 3", tone: "#6b4c35", note: "单图记录自动隐藏切换控件，保持界面干净" },
+    ],
+    companyCopy: "支持后台富文本维护品牌故事、工艺标准与自定义 Logo，并经 bleach 白名单清洗后安全输出到所有客户扫码页。",
+    careCopy: "统一维护真皮日常清洁、防潮防晒与定期上油说明；一次编辑全站生效，无需逐条改动历史溯源记录。",
+  },
+  pipeline: [
+    { step: "01 建档", title: "录入商品与多图", detail: "上传 1–5 张商品图、最多 10 组自定义字段与可选访问口令" },
+    { step: "02 出码", title: "生成稳定短码", detail: "自动生成防重印短码与高清二维码图片供线下吊牌印刷" },
+    { step: "03 验真", title: "移动端三栏扫码", detail: "溯源信息 / 品牌介绍 / 真皮养护一屏切换，刷新不误增次数" },
+    { step: "04 运维", title: "热改不换旧码", detail: "后续改资料、补图、换口令或改公共养护页，已印二维码持续有效" },
+    { step: "05 审计", title: "全量日志与迁移", detail: "后台登录、变更、归档恢复全程落日志，脚本一键打包迁移备份" },
+  ] as FlowStep[],
+  modules: [
+    { id: "tq1", layer: "核心解耦", name: "稳定短码与记录管理", role: "短码作为不可变访问索引，记录支持按客户/商品/短码检索、分页及归档恢复", solves: "商品资料或访问口令变更后无需重印线下吊牌二维码，极大降低商家返工成本", tech: "Flask · SQLite · qrcode" },
+    { id: "tq2", layer: "移动端体验", name: "三栏扫码页与自适应图台", role: "顶部三栏切换配非滑动舞台图（多图自动/手动/暂停，单图隐藏控件，contain 防裁切）", solves: "微信内扫码不误触滑动、不裁切商品皮料细节，单图多图都利落", tech: "Mobile-First · Pillow" },
+    { id: "tq3", layer: "安全防线", name: "口令哈希、富文本清洗与审计", role: "Flask-Login 后台鉴权、访问口令哈希不回显、Quill 内容 bleach 白名单过滤与审计表", solves: "防止客户私密信息泄露、富文本 XSS 注入以及后台误操作无法追责", tech: "Flask-Login · bleach · Audit Log" },
+    { id: "tq4", layer: "交付与演示", name: "Gunicorn 生产部署与零依赖演示", role: "提供 Nginx HTTPS 模板、完整打包备份脚本与 30 项后端测试，另配免客户数据的双样例演示服务", solves: "既能稳定交付客户生产环境，又能在零真实客户数据下安全展示完整扫码流程", tech: "Gunicorn · Nginx · 30 Tests" },
+  ] as ModuleItem[],
+};

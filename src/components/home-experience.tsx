@@ -6,10 +6,12 @@ import { ArrowDownRight, ArrowUpRight, LayoutGrid, Maximize2 } from "lucide-reac
 import { site, works, type ProjectZone, type Work } from "@/lib/content";
 import { CvmDiagram } from "./cvm-diagram";
 import { EosDirectorStage } from "./eos-director-stage";
+import { FocusDeckStage } from "./focus-deck-stage";
 import { HeroName } from "./hero-name";
 import { MagneticLink } from "./magnetic-link";
 import { ResearchOsDiagram } from "./research-os-diagram";
 import { SpringPocketStage } from "./spring-pocket-stage";
+import { TraceQrStage } from "./trace-qr-stage";
 
 const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
@@ -88,6 +90,74 @@ function SpecimenPreview({ slug }: { slug: ProjectZone }) {
               <span>四联收据账本</span>
             </div>
           </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (slug === "focus-deck") {
+    return (
+      <div className="spec-fd" aria-hidden="true">
+        <div className="spec-fd-orb">
+          <span className="spec-fd-ring" />
+          <span className="spec-fd-core">FD</span>
+        </div>
+        <div className="spec-fd-panel">
+          <div className="spec-fd-row">
+            <span className="mono">SwiftUI 悬浮舱</span>
+            <span className="mono spec-fd-pill">0 Token</span>
+          </div>
+          <div className="spec-fd-chips">
+            <span>项目归类</span>
+            <span>自动周报</span>
+            <span>简历维护</span>
+            <span>组会 PPT</span>
+          </div>
+          <div className="spec-fd-mem">
+            <span className="mono">RSS 24 MB / 45 MB</span>
+            <div className="spec-fd-bar">
+              <i style={{ width: "44%" }} />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (slug === "trace-qr") {
+    return (
+      <div className="spec-tq" aria-hidden="true">
+        <div className="spec-tq-qr">
+          <svg viewBox="0 0 64 64" className="spec-tq-svg">
+            <rect x="4" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="3" />
+            <rect x="9" y="9" width="8" height="8" rx="1" fill="currentColor" />
+            <rect x="42" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="3" />
+            <rect x="47" y="9" width="8" height="8" rx="1" fill="currentColor" />
+            <rect x="4" y="42" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="3" />
+            <rect x="9" y="47" width="8" height="8" rx="1" fill="currentColor" />
+            <rect x="28" y="8" width="6" height="6" fill="currentColor" />
+            <rect x="28" y="20" width="6" height="6" fill="currentColor" />
+            <rect x="28" y="30" width="8" height="8" fill="currentColor" />
+            <rect x="42" y="28" width="6" height="6" fill="currentColor" />
+            <rect x="52" y="28" width="8" height="8" fill="currentColor" />
+            <rect x="30" y="44" width="6" height="6" fill="currentColor" />
+            <rect x="42" y="42" width="8" height="8" fill="currentColor" />
+            <rect x="52" y="52" width="8" height="8" fill="currentColor" />
+            <rect x="30" y="54" width="8" height="6" fill="currentColor" />
+          </svg>
+          <span className="spec-tq-scan" />
+        </div>
+        <div className="spec-tq-meta">
+          <div className="spec-tq-top">
+            <span className="mono">NO.000000</span>
+            <span className="spec-tq-seal">改资料不换码</span>
+          </div>
+          <div className="spec-tq-tabs">
+            <span className="is-on">溯源信息</span>
+            <span>品牌介绍</span>
+            <span>真皮养护</span>
+          </div>
+          <span className="mono spec-tq-foot">口令哈希 · 1–5 图自适配 · 审计留痕</span>
         </div>
       </div>
     );
@@ -339,7 +409,13 @@ export function HomeExperience() {
                       onClick={() => openProject(w.slug)}
                     >
                       <span className="mono">{w.code}</span>
-                      <span>{w.slug === "eos-studio" ? "EOS 工作台" : w.name}</span>
+                      <span>
+                        {w.slug === "eos-studio"
+                          ? "EOS 工作台"
+                          : w.slug === "trace-qr"
+                            ? "溯源码"
+                            : w.name}
+                      </span>
                     </button>
                   ))}
                   <button type="button" className="dock-close" onClick={() => setActiveSlug(null)}>
@@ -406,6 +482,8 @@ export function HomeExperience() {
                   {activeWork.slug === "cvm" && <CvmDiagram />}
                   {activeWork.slug === "research-os" && <ResearchOsDiagram />}
                   {activeWork.slug === "eos-studio" && <EosDirectorStage defaultTab="director" />}
+                  {activeWork.slug === "focus-deck" && <FocusDeckStage />}
+                  {activeWork.slug === "trace-qr" && <TraceQrStage />}
                 </div>
               </div>
             )}

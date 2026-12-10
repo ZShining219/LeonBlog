@@ -10,11 +10,11 @@ import {
   neighbors,
   works,
 } from "./content.ts";
-import { cvmData, eosData, researchOsData, springPocketData } from "./projects.ts";
+import { cvmData, eosData, focusDeckData, researchOsData, springPocketData, traceQrData } from "./projects.ts";
 
 test("category filter returns matching works, and 全部 returns all", () => {
   assert.equal(filterWorks(ALL).length, works.length);
-  assert.ok(works.length >= 4);
+  assert.ok(works.length >= 6);
   for (const category of categories.filter((c) => c !== ALL)) {
     const result = filterWorks(category);
     assert.ok(result.length > 0);
@@ -42,7 +42,16 @@ test("works and articles have unique, URL-safe slugs and no external leak URLs",
       assert.equal(item.demo, false);
     }
   }
-  const serialized = JSON.stringify({ works, articles, springPocketData, cvmData, researchOsData, eosData });
+  const serialized = JSON.stringify({
+    works,
+    articles,
+    springPocketData,
+    cvmData,
+    researchOsData,
+    eosData,
+    focusDeckData,
+    traceQrData,
+  });
   assert.ok(!/https?:\/\//i.test(serialized), "portfolio copy must not leak external URLs");
 });
 
